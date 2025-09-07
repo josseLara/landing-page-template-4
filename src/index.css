@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Cybersecurity Platform Color Palette - Clean & Professional */
+  --background: #ffffff; /* Clean white background */
+  --foreground: #475569; /* Professional slate text */
+  --card: #f1f5f9; /* Light slate for cards */
+  --card-foreground: #475569; /* Consistent text on cards */
+  --popover: #ffffff; /* Clean popover background */
+  --popover-foreground: #475569; /* Professional text */
+  --primary: #059669; /* Emerald primary - trust and security */
+  --primary-foreground: #ffffff; /* Pure white for contrast */
+  --secondary: #10b981; /* Lighter emerald for secondary actions */
+  --secondary-foreground: #ffffff; /* Pure white for contrast */
+  --muted: #f1f5f9; /* Subtle muted backgrounds */
+  --muted-foreground: #374151; /* Muted text color */
+  --accent: #10b981; /* Accent emerald for highlights */
+  --accent-foreground: #ffffff; /* Pure white for accent text */
+  --destructive: #dc2626; /* Clean red for warnings */
+  --destructive-foreground: #ffffff; /* Pure white for destructive text */
+  --border: #e5e7eb; /* Light gray borders */
+  --input: #ffffff; /* Clean input backgrounds */
+  --ring: #059669; /* Emerald focus rings */
+  --chart-1: #059669; /* Primary emerald */
+  --chart-2: #10b981; /* Secondary emerald */
+  --chart-3: #475569; /* Professional slate */
+  --chart-4: #dc2626; /* Alert red */
+  --chart-5: #f59e0b; /* Warning amber */
+  --radius: 0.5rem; /* Clean rounded corners */
+  --sidebar: #ffffff; /* Clean sidebar */
+  --sidebar-foreground: #475569; /* Professional sidebar text */
+  --sidebar-primary: #059669; /* Primary emerald */
+  --sidebar-primary-foreground: #ffffff; /* Pure white */
+  --sidebar-accent: #10b981; /* Accent emerald */
+  --sidebar-accent-foreground: #ffffff; /* Pure white */
+  --sidebar-border: #e5e7eb; /* Light borders */
+  --sidebar-ring: #059669; /* Emerald focus ring */
+}
+
+.dark {
+  /* Dark mode for cybersecurity theme */
+  --background: #0f172a; /* Deep dark background */
+  --foreground: #f1f5f9; /* Light text */
+  --card: #1e293b; /* Dark slate cards */
+  --card-foreground: #f1f5f9; /* Light card text */
+  --popover: #1e293b; /* Dark popover */
+  --popover-foreground: #f1f5f9; /* Light popover text */
+  --primary: #10b981; /* Brighter emerald for dark mode */
+  --primary-foreground: #0f172a; /* Dark text on bright background */
+  --secondary: #34d399; /* Lighter emerald secondary */
+  --secondary-foreground: #0f172a; /* Dark text */
+  --muted: #334155; /* Muted dark slate */
+  --muted-foreground: #94a3b8; /* Muted light text */
+  --accent: #34d399; /* Bright accent emerald */
+  --accent-foreground: #0f172a; /* Dark accent text */
+  --destructive: #f87171; /* Softer red for dark mode */
+  --destructive-foreground: #0f172a; /* Dark destructive text */
+  --border: #334155; /* Dark borders */
+  --input: #1e293b; /* Dark input backgrounds */
+  --ring: #10b981; /* Bright emerald ring */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-manrope: var(--font-manrope);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Smooth animations for cybersecurity theme */
+  --animate-fade-in: fade-in 0.6s ease-out;
+  --animate-slide-up: slide-up 0.8s ease-out;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(5, 150, 105, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(5, 150, 105, 0.5);
+    }
+  }
+}
+
+.font-manrope {
+  font-family: var(--font-manrope);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Enhanced typography for cybersecurity theme */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight text-balance;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
